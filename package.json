@@ -5,6 +5,6 @@
   "description": "Maximum bid, profit and ROI calculator for sheriff sales and foreclosure auctions",
   "license": "MIT",
   "scripts": {
-    "test": "node --test test/"
+    "test": "node --test test/*.test.js"
   }
 }

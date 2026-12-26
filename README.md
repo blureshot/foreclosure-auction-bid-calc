@@ -53,7 +53,7 @@ The calculator needs the numbers of one property. If you are looking for upcomin
 ```bash
 git clone https://github.com/blureshot/foreclosure-auction-bid-calc
 cd foreclosure-auction-bid-calc
-node --test test/        # Node 18 or newer
+node --test test/*.test.js        # Node 18 or newer
 python3 -m http.server   # then open http://localhost:8000
 ```
 
