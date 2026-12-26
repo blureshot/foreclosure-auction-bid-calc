@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foreclosure Auction Max Bid Calculator (MAO, profit, ROI)</title>
+<meta name="description" content="Work out the maximum bid for a sheriff sale or foreclosure auction from ARV, repairs, senior liens, back taxes, transfer costs, holding months and your target profit. Runs in the browser.">
+<link rel="canonical" href="https://blureshot.github.io/foreclosure-auction-bid-calc/">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Foreclosure auction max bid calculator</h1>
+  <p class="lead">Enter what the property will sell for after repairs, what you inherit at the sale and what you want to earn. The page works out the highest bid that still leaves that profit, the break-even bid and how profit changes with each step of the bidding. Nothing is sent anywhere: the math runs in your browser.</p>
+</header>
+
+<main class="grid">
+  <form id="form" class="card" autocomplete="off">
+    <fieldset>
+      <legend>Property</legend>
+      <label>After repair value (ARV), $<input id="arv" name="arv" inputmode="decimal"></label>
+      <label>Repairs, $<input id="repairs" name="repairs" inputmode="decimal"></label>
+      <label>Opening or upset bid, $ <small>0 if not published</small><input id="openingBid" name="openingBid" inputmode="decimal"></label>
+    </fieldset>
+    <fieldset>
+      <legend>What you inherit at the sale</legend>
+      <label>Senior liens that survive the sale, $<input id="seniorLiens" name="seniorLiens" inputmode="decimal"></label>
+      <label>Back taxes and municipal charges, $<input id="backTaxes" name="backTaxes" inputmode="decimal"></label>
+    </fieldset>
+    <fieldset>
+      <legend>Buying and holding</legend>
+      <label>Buyer premium, % of bid<input id="buyerPremiumPct" name="buyerPremiumPct" inputmode="decimal"></label>
+      <label>Transfer or deed tax, % of bid<input id="transferTaxPct" name="transferTaxPct" inputmode="decimal"></label>
+      <label>Title, recording, eviction and other fixed costs, $<input id="closingCosts" name="closingCosts" inputmode="decimal"></label>
+      <div class="two">
+        <label>Holding months<input id="holdingMonths" name="holdingMonths" inputmode="decimal"></label>
+        <label>Holding cost per month, $<input id="holdingPerMonth" name="holdingPerMonth" inputmode="decimal"></label>
+      </div>
+      <label>Selling costs, % of ARV<input id="sellingPct" name="sellingPct" inputmode="decimal"></label>
+    </fieldset>
+    <fieldset>
+      <legend>Target</legend>
+      <div class="two">
+        <label>Target is
+          <select id="targetMode" name="targetMode">
+            <option value="margin">profit, % of ARV</option>
+            <option value="roi">ROI, % of cash in</option>
+            <option value="fixed">profit, $</option>
+          </select>
+        </label>
+        <label><span id="targetLabel">Value</span><input id="targetValue" name="targetValue" inputmode="decimal"></label>
+      </div>
+    </fieldset>
+    <button type="button" id="reset" class="link">Reset to example values</button>
+  </form>
+
+  <section class="card result" aria-live="polite">
+    <p class="kicker">Maximum bid</p>
+    <p class="big" id="rMax">-</p>
+    <p id="rVerdict" class="verdict"></p>
+    <dl class="stats">
+      <div><dt>Profit at max bid</dt><dd id="rProfit">-</dd></div>
+      <div><dt>ROI on cash in</dt><dd id="rRoi">-</dd></div>
+      <div><dt>Annualized ROI</dt><dd id="rAnnual">-</dd></div>
+      <div><dt>Cash in at max bid</dt><dd id="rCash">-</dd></div>
+      <div><dt>Break-even bid</dt><dd id="rBreak">-</dd></div>
+      <div><dt>70% rule, for comparison</dt><dd id="rSeventy">-</dd></div>
+    </dl>
+    <h2>Cost breakdown at max bid</h2>
+    <table class="breakdown"><tbody id="breakdown"></tbody></table>
+    <p class="note"><button type="button" id="copy" class="link">Copy link with these numbers</button> <span id="copied"></span></p>
+  </section>
+
+  <section class="card wide">
+    <h2>Profit by bid</h2>
+    <p class="muted">Rows above the maximum bid are shaded. Rows under the opening bid are marked, since you cannot win there.</p>
+    <div class="scroll">
+      <table class="sens">
+        <thead><tr><th>Bid</th><th>Cash in</th><th>Profit</th><th>ROI</th><th>Annualized</th><th>Profit / ARV</th></tr></thead>
+        <tbody id="sens"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card wide notes">
+    <h2>How the numbers are worked out</h2>
+    <p><b>Cash in</b> = bid + buyer premium + transfer tax + repairs + senior liens + back taxes + fixed costs + holding months × monthly cost.</p>
+    <p><b>Profit</b> = ARV - selling costs - cash in. <b>ROI</b> = profit / cash in. Annualized ROI compounds that over the holding period.</p>
+    <p><b>Maximum bid</b> solves the profit formula for the bid at your target. With an ROI target it is the bid where profit / cash in equals that ROI.</p>
+    <p><b>70% rule</b> is the usual shortcut: 70% of ARV minus repairs, here also minus liens and taxes you take on. It ignores fees and holding time, so it often comes out higher than the full calculation.</p>
+    <p>Which liens survive a foreclosure sale depends on the state, the type of sale and the lien. Mortgages recorded before the foreclosing lien, property tax liens and some municipal and federal liens can stay with the property. Check the title and the sale terms of the county before you bid. This page is a calculator, not legal or investment advice.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Need the list of upcoming sheriff sales, with postponement history and the amount due for each property? <a class="cta" href="https://courtequity.com/?utm_source=github&amp;utm_campaign=auction-bid-calc">CourtEquity</a> tracks the public sheriff sale lists that counties publish, updated daily.</p>
+  <p>MIT licensed. Source: <a href="https://github.com/blureshot/foreclosure-auction-bid-calc">github.com/blureshot/foreclosure-auction-bid-calc</a></p>
+</footer>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
