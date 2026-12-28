@@ -1,5 +1,7 @@
 # foreclosure-auction-bid-calc
 
+[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/blureshot/foreclosure-auction-bid-calc)
+
 A maximum bid calculator for sheriff sales, foreclosure auctions and tax deed sales. You enter the after repair value, repairs, the liens and taxes you take on with the property, buying and holding costs and the profit you want. It returns the highest bid that still leaves that profit, the break-even bid, ROI on the cash you put in and a table of profit at each step of the bidding.
 
 **Open it:** https://blureshot.github.io/foreclosure-auction-bid-calc/
