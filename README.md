@@ -66,6 +66,36 @@ const C = require("./calc.js");
 C.maxBid({ arv: 250000, repairs: 40000, backTaxes: 6000, targetMode: "roi", targetValue: 25 });
 ```
 
+## Command line
+
+Node 18 or newer, no dependencies. Install with Homebrew:
+
+```sh
+brew install blureshot/tap/foreclosure-auction-bid-calc
+auction-bid --arv 250000 --repairs 40000 --bid 120000
+auction-bid --arv 180000 --repairs 25000 --taxes 4000 --target roi:25 --table
+auction-bid --arv 250000 --repairs 40000 --json
+```
+
+Or run it from a clone:
+
+```sh
+git clone https://github.com/blureshot/foreclosure-auction-bid-calc
+cd foreclosure-auction-bid-calc
+node bin/auction-bid.js --help
+```
+
+`auction-bid --help` lists every option.
+
+## Docker
+
+Public image (`node:20-alpine`, runs as a non-root user):
+
+```sh
+docker run --rm ghcr.io/blureshot/foreclosure-auction-bid-calc --arv 250000 --repairs 40000 --bid 120000
+docker run --rm ghcr.io/blureshot/foreclosure-auction-bid-calc --arv 180000 --repairs 25000 --taxes 4000 --target roi:25 --table
+```
+
 ## License
 
 MIT

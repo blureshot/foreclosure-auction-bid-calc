@@ -1,9 +1,16 @@
 {
   "name": "foreclosure-auction-bid-calc",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Maximum bid, profit and ROI calculator for sheriff sales and foreclosure auctions",
   "license": "MIT",
+  "bin": {
+    "auction-bid": "bin/auction-bid.js"
+  },
+  "main": "calc.js",
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "test": "node --test test/*.test.js"
   }
