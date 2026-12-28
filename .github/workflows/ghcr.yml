@@ -21,7 +21,7 @@ jobs:
           docker run --rm "$IMAGE:test" --arv 250000 --repairs 40000 --bid 120000
           docker run --rm "$IMAGE:test" --arv 180000 --repairs 25000 --taxes 4000 --target roi:25 --table
           docker run --rm "$IMAGE:test" --arv 250000 --repairs 40000 --json
-          docker run --rm "$IMAGE:test" id
+          docker run --rm --entrypoint id "$IMAGE:test"
       - uses: docker/login-action@v3
         with:
           registry: ghcr.io
